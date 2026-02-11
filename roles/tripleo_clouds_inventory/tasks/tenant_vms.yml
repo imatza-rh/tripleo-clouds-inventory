@@ -38,10 +38,11 @@
       {%- else -%}
         True
       {%- endif -%}
+    # Pin setuptools<82: pkg_resources was removed in setuptools 82; Ansible's pip module still requires it.
     packages: "{%- if hostvars[groups['undercloud'][0]]['ansible_python']['version']['major'] == 2 -%}
                  virtualenv==16.7.9
                {%- else -%}
-                 setuptools, virtualenv
+                 setuptools<82, virtualenv
                {%- endif -%}"
   pip:
     name: "{{ packages }}"

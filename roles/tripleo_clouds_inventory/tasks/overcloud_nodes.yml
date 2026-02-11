@@ -32,7 +32,8 @@
   ignore_errors: yes
 
 - name: Install virtualenv module
-  shell: /usr/bin/python3 -m venv "{{ venv_path }}" && source "{{ venv_path }}/bin/activate" && pip install -U pip setuptools
+  # Pin setuptools<82: pkg_resources was removed in setuptools 82; Ansible's pip module still requires it.
+  shell: /usr/bin/python3 -m venv "{{ venv_path }}" && source "{{ venv_path }}/bin/activate" && pip install -U pip "setuptools<82"
 
 - name: Install create virtualenv and openstacksdk packages
   vars:
